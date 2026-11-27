@@ -8,11 +8,24 @@ const money = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2,
 const pct = (d) => Math.round((1 - d.sale / d.usual) * 100);
 const VERDICT_LABEL = { "true-low": "TRUE LOW", "good-deal": "GOOD DEAL", routine: "ROUTINE SALE" };
 
+// Best value: the 3 true-low deals that save the most dollars. Computed
+// from the data at load, so the badge stays correct if prices change.
+const BEST_VALUE = new Set(
+  [...DEALS]
+    .filter((d) => d.verdict === "true-low")
+    .sort((a, b) => (b.usual - b.sale) - (a.usual - a.sale))
+    .slice(0, 3)
+    .map((d) => d.id),
+);
+
 function card(d) {
   const el = document.createElement("article");
   el.className = "card";
+  const bestValue = BEST_VALUE.has(d.id)
+    ? `<span class="badge best-value">&#9733; BEST VALUE</span>`
+    : "";
   el.innerHTML =
-    `<span class="badge ${d.verdict}">${VERDICT_LABEL[d.verdict]}</span>` +
+    `<span class="badges"><span class="badge ${d.verdict}">${VERDICT_LABEL[d.verdict]}</span>${bestValue}</span>` +
     `<h2></h2>` +
     `<p class="meta"></p>` +
     `<p class="prices"><span class="sale"></span><span class="usual"></span><span class="off"></span></p>` +
@@ -56,4 +69,20 @@ for (const id of ["q", "cat", "store", "minoff", "verdict", "sort"]) {
   $(id).addEventListener("input", render);
   $(id).addEventListener("change", render);
 }
+
+// "True lows only" quick chip: a one-tap shortcut for the verdict filter.
+// Kept in sync both ways, so the chip always reflects the dropdown.
+const chip = $("chip-truelow");
+function syncChip() {
+  const on = $("verdict").value === "true-low";
+  chip.setAttribute("aria-pressed", String(on));
+  chip.classList.toggle("on", on);
+}
+chip.addEventListener("click", () => {
+  $("verdict").value = $("verdict").value === "true-low" ? "" : "true-low";
+  syncChip();
+  render();
+});
+$("verdict").addEventListener("change", syncChip);
+syncChip();
 render();

@@ -42,12 +42,15 @@
       <option value="routine">Routine sales</option>
     </select>
     <select id="sort" aria-label="Sort deals">
+      <option value="saved" selected>Most money saved first</option>
       <option value="off">Biggest discount first</option>
-      <option value="saved">Most money saved first</option>
       <option value="price-asc">Lowest price first</option>
       <option value="price-desc">Highest price first</option>
     </select>
   </section>
+  <div class="chips" aria-label="Quick filters">
+    <button id="chip-truelow" type="button" aria-pressed="false">&#9733; True lows only</button>
+  </div>
   <p id="count" class="count" aria-live="polite"></p>
   <section id="grid" class="grid" aria-label="Deals"></section>
   <p id="empty" class="empty" hidden>No deals match those filters — try clearing the search or lowering the discount.</p>
@@ -57,6 +60,7 @@
       <li><span class="badge true-low">TRUE LOW</span> — the lowest price of the year, or the lowest ever reported for that item.</li>
       <li><span class="badge good-deal">GOOD DEAL</span> — a solid cut, but the item has been near this price before.</li>
       <li><span class="badge routine">ROUTINE SALE</span> — a small or frequent discount. Buy it if you need it, not for the saving.</li>
+      <li><span class="badge best-value">&#9733; BEST VALUE</span> — one of the three true lows that save the most dollars. Biggest cash saving, not just biggest percentage.</li>
     </ul>
     <p class="fine">Every price was checked on 27 November 2026 against retailer pages and
     cited deal roundups (CNN Underscored, TradingView/Benzinga, Tom's Guide,
