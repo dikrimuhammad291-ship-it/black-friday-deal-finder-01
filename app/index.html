@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal or No Deal? — Black Friday 2026 Finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">BLACK FRIDAY &middot; 27 NOVEMBER 2026 &middot; CYBER MONDAY 30 NOVEMBER</p>
+    <h1>Deal or No Deal?</h1>
+    <p class="sub">Real Black Friday prices, checked on 27 November 2026 — with an honest
+    verdict on whether each one is actually a deal. No inflated "was" prices,
+    no filler. If a discount is routine, we say so.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <input id="q" type="search" placeholder="Search a product, e.g. AirPods, Dyson, LEGO&hellip;" aria-label="Search deals">
+    <select id="cat" aria-label="Category">
+      <option value="">All categories</option>
+      <option>Tech</option><option>Gaming</option><option>Home</option>
+      <option>Fashion</option><option>Toys</option>
+    </select>
+    <select id="store" aria-label="Store">
+      <option value="">All stores</option>
+      <option>Amazon</option><option>Best Buy</option><option>Walmart</option>
+      <option>Target</option><option>Hoka</option><option>Nike</option>
+    </select>
+    <select id="minoff" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="verdict" aria-label="Verdict">
+      <option value="">Any verdict</option>
+      <option value="true-low">True lows only</option>
+      <option value="good-deal">Good deals</option>
+      <option value="routine">Routine sales</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="off">Biggest discount first</option>
+      <option value="saved">Most money saved first</option>
+      <option value="price-asc">Lowest price first</option>
+      <option value="price-desc">Highest price first</option>
+    </select>
+  </section>
+  <p id="count" class="count" aria-live="polite"></p>
+  <section id="grid" class="grid" aria-label="Deals"></section>
+  <p id="empty" class="empty" hidden>No deals match those filters — try clearing the search or lowering the discount.</p>
+  <section class="how">
+    <h2>How the verdict works</h2>
+    <ul>
+      <li><span class="badge true-low">TRUE LOW</span> — the lowest price of the year, or the lowest ever reported for that item.</li>
+      <li><span class="badge good-deal">GOOD DEAL</span> — a solid cut, but the item has been near this price before.</li>
+      <li><span class="badge routine">ROUTINE SALE</span> — a small or frequent discount. Buy it if you need it, not for the saving.</li>
+    </ul>
+    <p class="fine">Every price was checked on 27 November 2026 against retailer pages and
+    cited deal roundups (CNN Underscored, TradingView/Benzinga, Tom's Guide,
+    9to5Toys, Yahoo Shopping, Popular Science). Prices move fast on Black
+    Friday — always confirm the price on the store page before you buy.
+    Store links go to the retailer's site; this finder takes no commission
+    and shows no ads.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">Deal or No Deal? — an independent Black Friday finder. Not affiliated with any store. Prices checked 27 Nov 2026.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
